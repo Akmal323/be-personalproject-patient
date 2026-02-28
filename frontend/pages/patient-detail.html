@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Detail Pasien — Admin Klinik</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="../assets/css/style.css" />
+  </head>
+  <body>
+    <div class="app-wrapper">
+      <!-- SIDEBAR -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-text">Klinik<span>.</span></div>
+          <div class="brand-sub">Sistem Informasi</div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-section-label">Menu</div>
+          <a href="dashboard.html" class="sidebar-link"> <i class="bi bi-grid-1x2"></i> Dashboard </a>
+          <a href="patients.html" class="sidebar-link active"> <i class="bi bi-people"></i> Data Pasien </a>
+          <div class="nav-section-label" style="margin-top: 12px">Publik</div>
+          <a href="../index.html" class="sidebar-link" target="_blank"> <i class="bi bi-box-arrow-up-right"></i> Halaman Publik </a>
+        </nav>
+        <div class="sidebar-footer">
+          <div class="sidebar-user">
+            <div class="user-avatar"><i class="bi bi-person-fill"></i></div>
+            <div class="user-info">
+              <div class="user-name" id="admin-username">Admin</div>
+              <div class="user-role">Administrator</div>
+            </div>
+          </div>
+          <button class="btn-logout" onclick="logout()"><i class="bi bi-box-arrow-left"></i> Logout</button>
+        </div>
+      </aside>
+
+      <!-- MAIN -->
+      <div class="main-content">
+        <div class="topbar">
+          <button class="hamburger-btn" onclick="openSidebar()" title="Menu"><i class="bi bi-list"></i></button>
+          <div class="topbar-title">
+            <a href="patients.html" style="color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500">
+              <i class="bi bi-arrow-left me-2"></i>
+            </a>
+            Detail Pasien
+          </div>
+          <div class="topbar-right">
+            <button class="btn-action btn-delete" onclick="openDeleteModal()" title="Hapus Pasien" style="width: auto; padding: 6px 14px; gap: 6px"><i class="bi bi-trash3"></i> Hapus</button>
+          </div>
+        </div>
+
+        <div class="page-body">
+          <div class="row g-4">
+            <!-- VIEW CARD -->
+            <div class="col-lg-5 fade-in">
+              <div class="card-custom">
+                <div class="card-header-custom">
+                  <h5><i class="bi bi-person-vcard me-2" style="color: var(--primary)"></i>Info Pasien</h5>
+                  <span class="badge-pid" id="view-pid">—</span>
+                </div>
+                <div style="padding: 24px">
+                  <div class="detail-field">
+                    <div class="detail-label">Nama Lengkap</div>
+                    <div class="detail-value" id="view-nama">—</div>
+                  </div>
+                  <div class="detail-field">
+                    <div class="detail-label">Alamat</div>
+                    <div class="detail-value" id="view-alamat">—</div>
+                  </div>
+                  <div class="detail-field">
+                    <div class="detail-label">No. Telepon</div>
+                    <div class="detail-value" id="view-telepon">—</div>
+                  </div>
+                  <div class="detail-field">
+                    <div class="detail-label">Riwayat Penyakit</div>
+                    <div class="detail-value" id="view-riwayat" style="white-space: pre-wrap">—</div>
+                  </div>
+                  <div class="detail-field" style="margin-bottom: 0">
+                    <div class="detail-label">Tanggal Daftar</div>
+                    <div class="detail-value" id="view-created">—</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- EDIT CARD -->
+            <div class="col-lg-7 fade-in" style="animation-delay: 0.1s">
+              <div class="card-custom">
+                <div class="card-header-custom" data-bs-toggle="collapse" data-bs-target="#editCollapse" style="cursor: pointer">
+                  <h5><i class="bi bi-pencil-square me-2" style="color: var(--primary)"></i>Edit Data Pasien</h5>
+                  <i class="bi bi-chevron-down" style="color: var(--text-muted); font-size: 14px"></i>
+                </div>
+
+                <div class="collapse show" id="editCollapse">
+                  <div style="padding: 24px">
+                    <form id="edit-form">
+                      <div class="row g-3">
+                        <div class="col-12">
+                          <label class="form-label-custom">Nama Lengkap</label>
+                          <input type="text" id="edit-nama" class="form-control-custom" placeholder="Nama lengkap" />
+                        </div>
+                        <div class="col-12">
+                          <label class="form-label-custom">Alamat</label>
+                          <textarea id="edit-alamat" class="form-control-custom" rows="2" placeholder="Alamat lengkap"></textarea>
+                        </div>
+                        <div class="col-md-6">
+                          <label class="form-label-custom">No. Telepon</label>
+                          <input type="tel" id="edit-telepon" class="form-control-custom" placeholder="08xx-xxxx-xxxx" />
+                        </div>
+                        <div class="col-12">
+                          <label class="form-label-custom">Riwayat Penyakit</label>
+                          <textarea id="edit-riwayat" class="form-control-custom" rows="4" placeholder="Riwayat penyakit"></textarea>
+                        </div>
+                      </div>
+                      <div style="margin-top: 20px; display: flex; gap: 10px; justify-content: flex-end">
+                        <button type="button" class="btn btn-light btn-sm" data-bs-toggle="collapse" data-bs-target="#editCollapse">Batal</button>
+                        <button type="submit" id="save-btn" class="btn-primary-custom"><i class="bi bi-check2-circle me-2"></i>Simpan Perubahan</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DELETE MODAL -->
+    <div class="modal fade" id="deleteModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" style="font-family: &quot;Poppins&quot;, sans-serif; font-weight: 700"><i class="bi bi-exclamation-triangle-fill text-danger me-2"></i>Konfirmasi Hapus</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p style="font-size: 14px; color: var(--text)">Apakah Anda yakin ingin menghapus data pasien <strong id="view-nama-modal"></strong> ini?</p>
+            <p style="font-size: 13px; color: var(--text-muted)">Tindakan ini tidak dapat dibatalkan.</p>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-light btn-sm" data-bs-dismiss="modal">Batal</button>
+            <button type="button" id="confirm-delete-btn" class="btn btn-danger btn-sm"><i class="bi bi-trash3 me-1"></i>Hapus Pasien</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../utils/api.js"></script>
+    <script src="../assets/js/auth.js"></script>
+    <script src="../assets/js/patient-detail.js"></script>
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebar-overlay" onclick="closeSidebar()"></div>
+    <script>
+      function openSidebar() {
+        document.getElementById("sidebar").classList.add("open");
+        document.getElementById("sidebar-overlay").classList.add("active");
+        document.body.style.overflow = "hidden";
+      }
+      function closeSidebar() {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("sidebar-overlay").classList.remove("active");
+        document.body.style.overflow = "";
+      }
+      document.querySelectorAll(".sidebar-link").forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (window.innerWidth <= 768) closeSidebar();
+        });
+      });
+    </script>
+  </body>
+</html>

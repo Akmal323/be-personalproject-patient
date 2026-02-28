@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Klinik — Cari & Daftar Pasien</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="assets/css/style.css" />
+    <style>
+      .public-navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 200;
+        background: rgba(255, 255, 255, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+        height: 60px;
+        display: flex;
+        align-items: center;
+        padding: 0 24px;
+        justify-content: space-between;
+        flex-wrap: nowrap;
+        gap: 8px;
+      }
+
+      .public-navbar .nav-brand {
+        font-family: "Poppins", sans-serif;
+        font-size: 18px;
+        font-weight: 800;
+        color: var(--primary-dark);
+        text-decoration: none;
+        letter-spacing: -0.5px;
+      }
+
+      .public-navbar .nav-brand span {
+        color: var(--accent);
+      }
+
+      .public-navbar .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-btn-ghost {
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text);
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-btn-ghost:hover {
+        background: var(--surface-2);
+        border-color: var(--border);
+        color: var(--text);
+      }
+
+      .nav-btn-solid {
+        padding: 8px 18px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        color: #fff;
+        background: var(--primary);
+        text-decoration: none;
+        border: 1px solid transparent;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .nav-btn-solid:hover {
+        background: var(--primary-light);
+        color: #fff;
+      }
+
+      .search-hero {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 80px 24px 60px;
+        background: var(--bg);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .search-hero::before {
+        content: "";
+        position: absolute;
+        top: -120px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 700px;
+        height: 700px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(15, 76, 117, 0.06) 0%, transparent 70%);
+        pointer-events: none;
+      }
+
+      .search-hero-logo {
+        font-family: "Poppins", sans-serif;
+        font-size: clamp(36px, 7vw, 60px);
+        font-weight: 800;
+        color: var(--primary-dark);
+        letter-spacing: -2px;
+        margin-bottom: 8px;
+        text-align: center;
+      }
+
+      .search-hero-logo span {
+        color: var(--accent);
+      }
+
+      .search-hero-sub {
+        font-size: 15px;
+        color: var(--text-muted);
+        margin-bottom: 40px;
+        text-align: center;
+      }
+
+      .gbar-wrapper {
+        width: 100%;
+        max-width: 580px;
+        position: relative;
+        margin-bottom: 16px;
+      }
+
+      .gbar {
+        width: 100%;
+        height: 52px;
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 0 56px 0 52px;
+        font-family: "Poppins", sans-serif;
+        font-size: 15px;
+        color: var(--text);
+        background: var(--surface);
+        outline: none;
+        box-shadow: 0 2px 8px rgba(15, 76, 117, 0.06);
+        transition:
+          box-shadow 0.2s,
+          border-color 0.2s;
+      }
+
+      .gbar:focus {
+        border-color: var(--primary-light);
+        box-shadow: 0 4px 20px rgba(15, 76, 117, 0.12);
+      }
+
+      .gbar-icon-left {
+        position: absolute;
+        left: 18px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-muted);
+        font-size: 18px;
+        pointer-events: none;
+      }
+
+      .gbar-btn {
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: 999px;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        font-size: 15px;
+        transition: background 0.2s;
+      }
+
+      .gbar-btn:hover {
+        background: var(--primary-light);
+      }
+
+      .gbar-hint {
+        font-size: 12px;
+        color: var(--text-muted);
+        text-align: center;
+      }
+
+      .search-result-wrap {
+        width: 100%;
+        max-width: 580px;
+        margin-top: 20px;
+      }
+
+      .search-result-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 24px 28px;
+        box-shadow: var(--shadow-md);
+        animation: fadeInUp 0.3s ease;
+      }
+
+      .search-result-card .pid-tag {
+        display: inline-block;
+        background: rgba(15, 76, 117, 0.08);
+        color: var(--primary);
+        border: 1px solid rgba(15, 76, 117, 0.15);
+        padding: 3px 12px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        font-family: monospace;
+        margin-bottom: 16px;
+      }
+
+      .search-result-card .result-name {
+        font-family: "Poppins", sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 16px;
+      }
+
+      .result-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px 24px;
+      }
+
+      .result-field .rlabel {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--text-muted);
+        margin-bottom: 2px;
+      }
+
+      .result-field .rvalue {
+        font-size: 14px;
+        color: var(--text);
+        font-weight: 500;
+      }
+
+      .search-not-found {
+        text-align: center;
+        padding: 28px;
+        color: var(--text-muted);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        animation: fadeInUp 0.3s ease;
+      }
+
+      .search-not-found i {
+        font-size: 36px;
+        display: block;
+        margin-bottom: 8px;
+        opacity: 0.35;
+      }
+
+      .modal-register .modal-content {
+        border-radius: 20px;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-md);
+      }
+
+      .modal-register .modal-header {
+        padding: 24px 28px 16px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .modal-register .modal-body {
+        padding: 24px 28px;
+      }
+
+      .modal-register .modal-footer {
+        padding: 16px 28px 24px;
+        border-top: 1px solid var(--border);
+      }
+
+      .success-banner {
+        background: rgba(0, 200, 150, 0.06);
+        border: 1px solid rgba(0, 200, 150, 0.25);
+        border-radius: 12px;
+        padding: 20px 24px;
+        margin-top: 16px;
+        display: none;
+        animation: fadeInUp 0.3s ease;
+      }
+
+      .success-banner .spid {
+        font-family: "Poppins", sans-serif;
+        font-size: 26px;
+        font-weight: 800;
+        color: var(--primary);
+        letter-spacing: -0.5px;
+        margin: 6px 0 2px;
+      }
+
+      .success-banner .sname {
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      .success-banner .save-note {
+        margin-top: 12px;
+        padding: 10px 14px;
+        background: rgba(0, 200, 150, 0.08);
+        border-radius: 8px;
+        font-size: 12px;
+        color: var(--text-muted);
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="public-navbar">
+      <a href="index.html" class="nav-brand">Klinik<span>.</span></a>
+      <div class="nav-links">
+        <a href="#" class="nav-btn-ghost" data-bs-toggle="modal" data-bs-target="#registerModal"> <i class="bi bi-person-plus"></i> Daftar Pasien </a>
+        <a href="pages/login.html" class="nav-btn-solid"> <i class="bi bi-shield-lock"></i> Login Admin </a>
+      </div>
+    </nav>
+
+    <!-- HERO SEARCH -->
+    <section class="search-hero">
+      <div class="search-hero-logo">Klinik<span>.</span></div>
+      <div class="search-hero-sub">Cari data kunjungan Anda menggunakan ID Pasien</div>
+
+      <div class="gbar-wrapper">
+        <form id="search-form">
+          <i class="bi bi-person-badge gbar-icon-left"></i>
+          <input type="text" id="search-pid" class="gbar" placeholder="Masukkan ID Pasien, contoh: P-20250228-0001" autocomplete="off" spellcheck="false" />
+          <button type="submit" class="gbar-btn" title="Cari">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+      </div>
+      <div class="gbar-hint">Format ID Pasien: P-YYYYMMDD-XXXX</div>
+
+      <!-- Search results -->
+      <div class="search-result-wrap">
+        <div id="search-not-found" class="search-not-found" style="display: none">
+          <i class="bi bi-person-x"></i>
+          <div style="font-size: 14px; font-weight: 600">Pasien tidak ditemukan</div>
+          <div style="font-size: 12px; margin-top: 4px">Periksa kembali ID yang Anda masukkan.</div>
+        </div>
+
+        <div id="search-result" class="search-result-card" style="display: none">
+          <span class="pid-tag" id="s-pid"></span>
+          <div class="result-name" id="s-nama"></div>
+          <div class="result-grid">
+            <div class="result-field">
+              <div class="rlabel">Alamat</div>
+              <div class="rvalue" id="s-alamat"></div>
+            </div>
+            <div class="result-field">
+              <div class="rlabel">Telepon</div>
+              <div class="rvalue" id="s-telepon"></div>
+            </div>
+            <div class="result-field" style="grid-column: 1 / -1">
+              <div class="rlabel">Riwayat Penyakit</div>
+              <div class="rvalue" id="s-riwayat"></div>
+            </div>
+            <div class="result-field">
+              <div class="rlabel">Tanggal Daftar</div>
+              <div class="rvalue" id="s-created"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER MODAL -->
+    <div class="modal fade modal-register" id="registerModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-md">
+        <div class="modal-content">
+          <div class="modal-header">
+            <div>
+              <h5 class="modal-title" style="font-family: &quot;Poppins&quot;, sans-serif; font-weight: 800; font-size: 18px">Daftar Pasien Baru</h5>
+              <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px">Isi data diri Anda dengan lengkap dan benar</div>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <form id="register-form">
+              <div class="mb-3">
+                <label class="form-label-custom">Nama Lengkap</label>
+                <input type="text" id="reg-nama" class="form-control-custom" placeholder="Masukkan nama lengkap" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label-custom">Alamat</label>
+                <textarea id="reg-alamat" class="form-control-custom" rows="2" placeholder="Alamat lengkap"></textarea>
+              </div>
+              <div class="mb-3">
+                <label class="form-label-custom">No. Telepon</label>
+                <input type="tel" id="reg-telepon" class="form-control-custom" placeholder="08xx-xxxx-xxxx" />
+              </div>
+              <div class="mb-3">
+                <label class="form-label-custom">Riwayat Penyakit</label>
+                <textarea id="reg-riwayat" class="form-control-custom" rows="3" placeholder="Keluhan atau riwayat penyakit"></textarea>
+              </div>
+
+              <!-- Success banner -->
+              <div id="register-result" class="success-banner">
+                <div style="display: flex; align-items: center; gap: 8px; color: var(--accent)">
+                  <i class="bi bi-check-circle-fill"></i>
+                  <strong style="font-size: 14px; color: var(--text)">Pendaftaran Berhasil</strong>
+                </div>
+                <div class="spid" id="result-pid"></div>
+                <div class="sname">Atas nama: <strong id="result-nama"></strong></div>
+                <div class="save-note">
+                  <i class="bi bi-info-circle" style="flex-shrink: 0; margin-top: 1px"></i>
+                  <span>Simpan ID Pasien ini untuk keperluan pencarian data di kemudian hari.</span>
+                </div>
+              </div>
+            </form>
+          </div>
+          <div class="modal-footer" id="register-footer">
+            <button type="button" class="btn-primary-custom" style="background: var(--surface); color: var(--text); border: 1px solid var(--border)" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" form="register-form" id="reg-btn" class="btn-accent-custom" style="font-size: 13px; padding: 8px 20px"><i class="bi bi-person-plus me-1"></i> Daftarkan Pasien</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="utils/api.js"></script>
+    <script src="assets/js/index.js"></script>
+  </body>
+</html>
